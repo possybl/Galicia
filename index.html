@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Talento Galicia · Demo para Flavio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --p:#6B2D8B; --o:#F47920; --w:#fff;
+  --cream:#FAF8F5; --dark:#1a1a2e; --gray:#6b7280;
+  --lg:#f3f4f6; --border:#e5e7eb;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:58px;
+  background:rgba(250,248,245,.94);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(0,0,0,.06);
+}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:19px;color:var(--p);}
+.nav-center{display:flex;align-items:center;gap:8px;}
+.nav-dot{width:8px;height:8px;border-radius:50%;background:#d1d5db;cursor:pointer;transition:.2s;}
+.nav-dot.active{background:var(--o);width:24px;border-radius:4px;}
+.nav-label{font-size:11px;color:var(--gray);font-weight:500;}
+
+/* ── SECTIONS ── */
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:100px 80px 80px;}
+
+/* ── PORTADA ── */
+#s0{background:var(--p);padding:0;position:relative;overflow:hidden;}
+.port-bg{position:absolute;inset:0;
+  background:radial-gradient(ellipse at 78% 18%,rgba(244,121,32,.28) 0%,transparent 58%),
+             radial-gradient(ellipse at 12% 82%,rgba(255,255,255,.05) 0%,transparent 50%);}
+.port-arc{position:absolute;right:-70px;bottom:-70px;width:340px;height:340px;border-radius:50%;background:var(--o);}
+.port-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;min-height:100vh;}
+.port-left{display:flex;flex-direction:column;justify-content:center;padding:80px 60px;}
+.port-ey{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:20px;}
+.port-title{font-family:'Syne',sans-serif;font-size:50px;font-weight:800;color:#fff;line-height:1.1;margin-bottom:24px;}
+.port-title em{color:var(--o);font-style:normal;}
+.port-badge{display:inline-flex;align-items:center;gap:10px;background:var(--o);border-radius:9px;
+  padding:12px 22px;font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#fff;
+  margin-bottom:32px;width:fit-content;}
+.port-sub{font-size:16px;color:rgba(255,255,255,.6);line-height:1.7;max-width:380px;margin-bottom:40px;}
+.btn-go{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;
+  background:#fff;color:var(--p);border:none;padding:15px 34px;border-radius:50px;cursor:pointer;transition:.25s;}
+.btn-go:hover{background:var(--o);color:#fff;transform:translateY(-2px);}
+.port-right{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px 48px;position:relative;}
+.port-bigtext{position:absolute;font-family:'Syne',sans-serif;font-size:68px;font-weight:800;
+  color:rgba(255,255,255,.08);white-space:nowrap;pointer-events:none;letter-spacing:-2px;}
+.prev-cards{display:flex;flex-direction:column;gap:10px;position:relative;z-index:2;width:100%;max-width:320px;}
+.prev-label{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(255,255,255,.35);margin-bottom:12px;}
+.pc{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:14px 18px;
+  cursor:pointer;transition:.2s;backdrop-filter:blur(8px);}
+.pc:hover{background:rgba(255,255,255,.18);transform:translateX(4px);}
+.pc-num{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--o);min-width:34px;}
+.pc-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:#fff;}
+.pc-desc{font-size:11px;color:rgba(255,255,255,.5);margin-top:2px;}
+
+/* ── SHARED ── */
+.ey{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--o);margin-bottom:10px;}
+.sec-title{font-family:'Syne',sans-serif;font-size:38px;font-weight:800;color:var(--dark);line-height:1.15;margin-bottom:8px;}
+.sec-sub{font-size:16px;color:var(--gray);line-height:1.65;max-width:620px;margin-bottom:40px;}
+.tag{display:inline-block;background:rgba(107,45,139,.08);color:var(--p);
+  font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  padding:6px 14px;border-radius:50px;margin-bottom:20px;}
+
+/* ── BENCHMARK ── */
+#s1{background:#fff;}
+.bench-intro{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-bottom:48px;}
+.bench-quote{background:var(--p);border-radius:16px;padding:32px;color:#fff;}
+.bq-text{font-size:16px;line-height:1.7;color:rgba(255,255,255,.85);font-style:italic;margin-bottom:16px;}
+.bq-source{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--o);}
+.bench-why{padding:8px 0;}
+.bw-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--dark);margin-bottom:12px;}
+.bw-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;}
+.bw-dot{width:8px;height:8px;border-radius:50%;background:var(--o);flex-shrink:0;margin-top:6px;}
+.bw-text{font-size:14px;color:var(--gray);line-height:1.55;}
+
+.co-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+.co-card{border-radius:14px;padding:22px 18px;border:1.5px solid var(--border);cursor:default;transition:.2s;}
+.co-card:hover{border-color:var(--p);box-shadow:0 4px 20px rgba(107,45,139,.1);}
+.co-logo{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;margin-bottom:10px;}
+.co-logo.nu{color:#820AD1;}
+.co-logo.ml{color:#FFE600;background:#1A1F71;border-radius:4px;padding:2px 6px;display:inline-block;}
+.co-logo.rev{color:#0666EB;}
+.co-logo.kl{color:#FFB3C7;background:#1a1a1a;border-radius:4px;padding:2px 6px;display:inline-block;}
+.co-logo.db{color:#0066A0;}
+.co-tag2{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--o);margin-bottom:8px;}
+.co-insight{font-size:12px;color:var(--gray);line-height:1.55;}
+.co-pill{display:inline-block;font-size:11px;background:rgba(107,45,139,.07);
+  color:var(--p);border-radius:50px;padding:3px 10px;margin-top:8px;font-weight:600;}
+
+/* ── ARQUITECTURA COLUMNA VERTEBRAL ── */
+#s2{background:var(--cream);}
+.arch-diagram{display:grid;grid-template-columns:1fr;gap:0;}
+.arch-layer{display:grid;grid-template-columns:180px 1fr;gap:0;align-items:stretch;}
+.arch-label-col{display:flex;align-items:center;justify-content:flex-end;padding-right:24px;}
+.arch-label{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;text-align:right;line-height:1.3;}
+.arch-content-col{border-left:3px solid var(--border);padding:16px 0 16px 28px;}
+.arch-content-col.spine{border-left-color:var(--p);}
+.arch-content-col.mid{border-left-color:var(--o);}
+.arch-content-col.bottom{border-left-color:#10b981;}
+
+.spine-pills{display:flex;flex-wrap:wrap;gap:8px;}
+.spine-pill{background:var(--p);color:#fff;border-radius:8px;padding:10px 16px;
+  font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:.2s;}
+.spine-pill:hover{background:#5a2575;}
+
+.hab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.hab-card{background:#fff;border-radius:10px;padding:14px 16px;border:1.5px solid var(--border);cursor:pointer;transition:.2s;}
+.hab-card:hover{border-color:var(--o);}
+.hab-num{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--o);margin-bottom:4px;}
+.hab-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--dark);}
+.hab-pilar{font-size:11px;color:var(--gray);margin-top:2px;}
+
+.fam-row{display:flex;flex-wrap:wrap;gap:8px;}
+.fam-pill{background:#fff;border:1.5px solid var(--border);border-radius:8px;
+  padding:8px 16px;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;
+  color:var(--dark);cursor:pointer;transition:.2s;}
+.fam-pill:hover{border-color:#10b981;color:#10b981;}
+
+.niv-row{display:flex;gap:0;overflow:hidden;border-radius:10px;border:1.5px solid var(--border);}
+.niv-item{flex:1;padding:10px 8px;text-align:center;border-right:1.5px solid var(--border);background:#fff;}
+.niv-item:last-child{border-right:none;}
+.niv-name{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--dark);}
+.niv-desc{font-size:10px;color:var(--gray);margin-top:3px;line-height:1.4;}
+
+.arch-unifier{
+  margin-top:32px;background:var(--p);border-radius:16px;padding:28px 32px;
+  display:flex;align-items:center;gap:24px;
+}
+.au-icon{font-size:36px;}
+.au-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:#fff;margin-bottom:4px;}
+.au-desc{font-size:14px;color:rgba(255,255,255,.7);line-height:1.6;}
+
+/* ── PERFORMANCE ── */
+#s3{background:#fff;}
+.perf-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+
+.matrix-wrap{}
+.matrix-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--dark);margin-bottom:4px;}
+.matrix-sub{font-size:13px;color:var(--gray);margin-bottom:20px;}
+.matrix-axis-label{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);text-align:center;margin-bottom:8px;}
+.matrix-4{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.m4-cell{border-radius:12px;padding:20px;cursor:pointer;transition:.2s;position:relative;}
+.m4-cell:hover{transform:scale(1.03);box-shadow:0 6px 24px rgba(0,0,0,.1);}
+.m4-cell.star{background:rgba(107,45,139,.08);border:2px solid rgba(107,45,139,.3);}
+.m4-cell.grow{background:#dcfce7;border:2px solid #86efac;}
+.m4-cell.watch{background:#fef9c3;border:2px solid #fde047;}
+.m4-cell.risk{background:#fee2e2;border:2px solid #fca5a5;}
+.m4-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;margin-bottom:6px;}
+.m4-cell.star .m4-name{color:var(--p);}
+.m4-cell.grow .m4-name{color:#15803d;}
+.m4-cell.watch .m4-name{color:#92400e;}
+.m4-cell.risk .m4-name{color:#b91c1c;}
+.m4-desc{font-size:12px;line-height:1.5;color:var(--gray);}
+.m4-badge{position:absolute;top:12px;right:12px;font-size:18px;}
+.axis-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--gray);margin-top:6px;}
+
+.perf-right{}
+.pr-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--dark);margin-bottom:16px;}
+.tool-cards{display:flex;flex-direction:column;gap:12px;}
+.tc{background:var(--lg);border-radius:13px;padding:20px;border:2px solid transparent;cursor:pointer;transition:.2s;}
+.tc:hover{border-color:var(--p);}
+.tc.hi{background:var(--p);border-color:var(--p);}
+.tc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.tc-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--dark);}
+.tc.hi .tc-name{color:#fff;}
+.tc-tag{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  background:rgba(107,45,139,.1);color:var(--p);padding:3px 10px;border-radius:50px;}
+.tc.hi .tc-tag{background:var(--o);color:#fff;}
+.tc-desc{font-size:13px;color:var(--gray);line-height:1.55;}
+.tc.hi .tc-desc{color:rgba(255,255,255,.7);}
+
+.adn-link{margin-top:20px;background:rgba(107,45,139,.05);border:1.5px solid rgba(107,45,139,.2);
+  border-radius:12px;padding:16px 20px;}
+.adn-link-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--p);margin-bottom:4px;}
+.adn-link-desc{font-size:12px;color:var(--gray);line-height:1.5;}
+
+/* ── TALENT ACQUISITION ── */
+#s4{background:var(--cream);}
+.ta-grid{display:grid;grid-template-columns:280px 1fr;gap:32px;align-items:start;}
+.ta-sidebar{background:#fff;border-radius:16px;padding:24px;border:1.5px solid var(--border);}
+.ta-sidebar-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--dark);margin-bottom:4px;}
+.ta-sidebar-sub{font-size:12px;color:var(--gray);margin-bottom:20px;}
+.skill-btns{display:flex;flex-direction:column;gap:6px;}
+.skill-btn{text-align:left;padding:10px 14px;border-radius:10px;border:1.5px solid var(--border);
+  background:#fff;cursor:pointer;transition:.2s;font-family:'DM Sans',sans-serif;}
+.skill-btn:hover{border-color:var(--p);}
+.skill-btn.active{background:var(--p);border-color:var(--p);}
+.skill-btn .sb-num{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--o);margin-bottom:2px;}
+.skill-btn.active .sb-num{color:rgba(255,255,255,.6);}
+.skill-btn .sb-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--dark);}
+.skill-btn.active .sb-name{color:#fff;}
+.skill-btn .sb-pilar{font-size:11px;color:var(--gray);}
+.skill-btn.active .sb-pilar{color:rgba(255,255,255,.5);}
+
+.ta-panel-area{}
+.ta-panel{display:none;animation:fadeUp .3s ease both;}
+.ta-panel.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.tap-header{background:var(--p);border-radius:16px;padding:28px 32px;margin-bottom:20px;}
+.tap-ey{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--o);margin-bottom:6px;}
+.tap-title{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:#fff;margin-bottom:6px;}
+.tap-def{font-size:14px;color:rgba(255,255,255,.7);line-height:1.6;}
+.tap-body{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.tap-col-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;color:var(--o);margin-bottom:12px;}
+.q-list{display:flex;flex-direction:column;gap:10px;}
+.q-item{background:#fff;border-radius:10px;padding:14px 16px;border:1.5px solid var(--border);}
+.q-text{font-size:13px;color:var(--dark);line-height:1.55;}
+.q-probe{font-size:11px;color:var(--gray);margin-top:4px;font-style:italic;}
+.signal-list{display:flex;flex-direction:column;gap:8px;}
+.sig{display:flex;align-items:flex-start;gap:8px;}
+.sig-icon{font-size:14px;flex-shrink:0;margin-top:1px;}
+.sig-text{font-size:12px;color:var(--gray);line-height:1.5;}
+.sig-text strong{color:var(--dark);font-weight:600;}
+
+/* ── ROADMAP ── */
+.rm-ey{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--o);margin-bottom:10px;}
+.rm-title{font-family:'Syne',sans-serif;font-size:38px;font-weight:800;color:#fff;line-height:1.1;margin-bottom:8px;}
+.rm-sub{font-size:16px;color:rgba(255,255,255,.6);max-width:520px;line-height:1.6;margin-bottom:48px;}
+.timeline{position:relative;}
+.timeline::before{content:'';position:absolute;left:100px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.15);}
+.tl-item{display:grid;grid-template-columns:100px 1fr;gap:28px;margin-bottom:28px;position:relative;}
+.tl-week{text-align:right;font-size:12px;font-weight:600;color:rgba(255,255,255,.4);padding-top:18px;}
+.tl-body{padding-left:24px;position:relative;}
+.tl-body::before{content:'';position:absolute;left:-5px;top:20px;width:12px;height:12px;
+  border-radius:50%;background:var(--o);border:2px solid var(--p);}
+.tl-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  border-radius:13px;padding:18px 22px;backdrop-filter:blur(8px);}
+.tl-phase{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--o);margin-bottom:5px;}
+.tl-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:8px;}
+.tl-pills{display:flex;flex-wrap:wrap;gap:6px;}
+.tl-pill{font-size:11px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);border-radius:6px;padding:3px 10px;}
+.del-strip{margin-top:40px;background:rgba(255,255,255,.06);border-radius:14px;
+  padding:28px 32px;border:1px solid rgba(255,255,255,.1);}
+.del-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:#fff;margin-bottom:18px;}
+.del-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.del-item{display:flex;align-items:flex-start;gap:8px;}
+.del-dot{width:7px;height:7px;border-radius:50%;background:var(--o);flex-shrink:0;margin-top:5px;}
+.del-text{font-size:12px;color:rgba(255,255,255,.65);line-height:1.5;}
+
+/* ── CIERRE ── */
+#s6{background:var(--cream);align-items:center;text-align:center;}
+.ci-logo{font-family:'Syne',sans-serif;font-size:52px;font-weight:800;color:var(--p);margin-bottom:6px;}
+.ci-line{width:44px;height:3px;background:var(--o);border-radius:2px;margin:18px auto;}
+.ci-badge{display:inline-flex;align-items:center;background:var(--o);border-radius:9px;
+  padding:11px 26px;font-family:'Syne',sans-serif;font-size:21px;font-weight:800;color:#fff;margin-bottom:32px;}
+.ci-title{font-family:'Syne',sans-serif;font-size:34px;font-weight:800;color:var(--dark);max-width:600px;line-height:1.2;margin-bottom:14px;}
+.ci-title span{color:var(--o);}
+.ci-sub{font-size:16px;color:var(--gray);max-width:500px;line-height:1.7;margin-bottom:40px;}
+.ci-links{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;}
+.ci-links a{font-size:14px;color:var(--p);font-weight:500;text-decoration:none;}
+.ci-links a:hover{color:var(--o);}
+
+/* ── NAV ARROWS ── */
+.nav-arrows{position:fixed;bottom:28px;right:36px;z-index:100;display:flex;gap:10px;}
+.nav-btn{width:42px;height:42px;border-radius:50%;border:none;cursor:pointer;font-size:17px;
+  display:flex;align-items:center;justify-content:center;
+  background:#fff;color:var(--p);box-shadow:0 4px 14px rgba(0,0,0,.12);transition:.2s;}
+.nav-btn:hover{background:var(--p);color:#fff;transform:scale(1.08);}
+.nav-btn:disabled{opacity:.3;cursor:default;pointer-events:none;}
+.sec-ind{position:fixed;bottom:38px;left:50%;transform:translateX(-50%);
+  font-size:12px;color:var(--gray);background:rgba(250,248,245,.92);backdrop-filter:blur(8px);
+  padding:6px 16px;border-radius:50px;box-shadow:0 2px 8px rgba(0,0,0,.07);}
+
+/* ── JOB PROFILE BUILDER ── */
+.jpb-pill{font-size:12px;font-weight:500;padding:6px 13px;border-radius:50px;
+  background:#fff;color:var(--gray);cursor:pointer;transition:.2s;
+  border:1.5px solid var(--border);display:inline-block;}
+.jpb-pill:hover{background:rgba(107,45,139,.06);color:var(--p);border-color:rgba(107,45,139,.3);}
+.jpb-pill.active{background:var(--p);color:#fff;border-color:var(--p);}
+.jpb-dim-card{background:#fff;border-radius:10px;padding:13px 15px;border:1.5px solid var(--border);}
+.jpb-dim-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--dark);margin-bottom:3px;}
+.jpb-dim-level{font-size:12px;color:var(--p);font-weight:600;margin-bottom:5px;}
+.jpb-dim-obs{font-size:12px;color:var(--gray);line-height:1.5;}
+.jpb-exp-item{font-size:14px;color:var(--gray);padding-left:18px;position:relative;line-height:1.5;}
+.jpb-exp-item::before{content:"→";position:absolute;left:0;color:var(--o);font-weight:700;}
+.jpb-nogo{font-size:12px;background:#fff0f0;color:#dc2626;border:1px solid #fecaca;border-radius:6px;padding:4px 12px;}
+
+#s5{background:var(--cream);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">possybl</div>
+  <div class="nav-center">
+    <div id="nav-label" class="nav-label">Portada</div>
+    <div id="nav-dots" style="display:flex;gap:6px;margin-left:8px;"></div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════ S0 PORTADA ═══════════════ -->
+<section id="s0">
+  <div class="port-bg"></div>
+  <div class="port-arc"></div>
+  <div class="port-inner">
+    <div class="port-left">
+      <div class="port-ey">Demo · Proyecto Talento · 2026</div>
+      <div class="port-title">Así se ve<br><em>Talento Galicia</em><br>en la práctica</div>
+      <div class="port-badge">Galicia</div>
+      <div class="port-sub">No diapositivas. Herramientas reales — construidas sobre el ADN y el modelo de habilidades que Galicia ya tiene.</div>
+      <button class="btn-go" onclick="goTo(1)">Ver la demo →</button>
+    </div>
+    <div class="port-right">
+      <div class="port-bigtext">possybl</div>
+      <div class="prev-label">Lo que vas a ver</div>
+      <div class="prev-cards">
+        <div class="pc" onclick="goTo(1)"><div class="pc-num">01</div><div><div class="pc-name">Benchmark de mercado</div><div class="pc-desc">Nubank · MercadoLibre · Revolut · Klarna · DBS</div></div></div>
+        <div class="pc" onclick="goTo(2)"><div class="pc-num">02</div><div><div class="pc-name">Arquitectura de Talento</div><div class="pc-desc">ADN + 9 habilidades + familias + niveles</div></div></div>
+        <div class="pc" onclick="goTo(3)"><div class="pc-num">03</div><div><div class="pc-name">Modelo de Performance</div><div class="pc-desc">4 boxes · calibración · herramientas</div></div></div>
+        <div class="pc" onclick="goTo(4)"><div class="pc-num">04</div><div><div class="pc-name">Talent Acquisition</div><div class="pc-desc">Guía de entrevistas por habilidad del ADN</div></div></div>
+        <div class="pc" onclick="goTo(5)"><div class="pc-num">05</div><div><div class="pc-name">Roadmap</div><div class="pc-desc">8 semanas · 3 objetivos · entregables</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ S1 BENCHMARK ═══════════════ -->
+<section id="s1">
+  <div class="ey">Entregable 00 · Diagnóstico</div>
+  <div class="sec-title">Benchmark de mercado</div>
+  <div class="sec-sub">¿Cómo resuelven el talento las organizaciones que son referencia global? Esto es parte del trabajo de diagnóstico — y ya tenemos algunos puntos de partida.</div>
+
+  <div class="bench-intro">
+    <div class="bench-quote">
+      <div class="bq-text">"You can't pay for performance if you don't measure it. The key is to define what great looks like at each level — and make it observable, not subjective."</div>
+      <div class="bq-source">Revolut People · Compensation & High Performance Playbook</div>
+    </div>
+    <div class="bench-why">
+      <div class="bw-title">¿Por qué el benchmark importa acá?</div>
+      <div class="bw-item"><div class="bw-dot"></div><div class="bw-text">Las mejores compañías definen talento de forma <strong>simple, observable y vinculada al negocio</strong> — no a competencias teóricas.</div></div>
+      <div class="bw-item"><div class="bw-dot"></div><div class="bw-text">El benchmark no es para copiar: es para entender <strong>qué decisiones de diseño tomaron otros</strong> y con qué trade-offs.</div></div>
+      <div class="bw-item"><div class="bw-dot"></div><div class="bw-text">Galicia tiene insumos que muchos no tienen. El trabajo es <strong>sintetizarlos y simplificarlos</strong>, no reemplazarlos.</div></div>
+    </div>
+  </div>
+
+  <div class="co-grid">
+    <div class="co-card">
+      <div class="co-logo nu">Nubank</div>
+      <div class="co-tag2">Latam · Fintech</div>
+      <div class="co-insight">Define talento en 3 dimensiones: impact, craft y leadership. Sin matrices complejas — el criterio es observable y calibrado entre managers.</div>
+      <div class="co-pill">Simpleza radical</div>
+    </div>
+    <div class="co-card">
+      <div class="co-logo ml">ML</div>
+      <div class="co-tag2">Latam · Tech</div>
+      <div class="co-insight">Modelo de niveles muy granular (IC1 a IC7) con habilidades técnicas y comportamentales por nivel. Alta exigencia en calibración de managers.</div>
+      <div class="co-pill">Rigor en niveles</div>
+    </div>
+    <div class="co-card">
+      <div class="co-logo rev">Revolut</div>
+      <div class="co-tag2">Europa · Fintech</div>
+      <div class="co-insight">Performance medida en QUÉ (resultados) + CÓMO (behaviors). Mapeo técnico de skills por nivel para que cada persona sepa exactamente qué cerrar para crecer.</div>
+      <div class="co-pill">Performance + skills</div>
+    </div>
+    <div class="co-card">
+      <div class="co-logo kl">KL</div>
+      <div class="co-tag2">Europa · Fintech</div>
+      <div class="co-insight">Uno de los modelos de carrera más simples del fintech: pocos niveles, criterios claros, decisiones de promotion basadas en evidencia de comportamientos.</div>
+      <div class="co-pill">Carrera simple</div>
+    </div>
+    <div class="co-card">
+      <div class="co-logo db">DBS Bank</div>
+      <div class="co-tag2">Asia · Banca digital</div>
+      <div class="co-insight">Transformó su cultura desde un banco tradicional: define talento con foco en learning agility y adaptabilidad, más allá del expertise técnico.</div>
+      <div class="co-pill">Learning agility</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ S2 ARQUITECTURA ═══════════════ -->
+<section id="s2">
+  <div class="ey">Entregable 01 · Arquitectura</div>
+  <div class="sec-title">Arquitectura de Talento Galicia</div>
+  <div class="sec-sub">Una sola estructura que integra todo. El ADN es la columna vertebral — las habilidades son la bajada a comportamientos concretos, y las familias + niveles son el contexto de aplicación.</div>
+
+  <div class="arch-diagram">
+
+    <!-- CAPA 1: ADN CORE -->
+    <div class="arch-layer">
+      <div class="arch-label-col">
+        <div class="arch-label" style="color:var(--p);">ADN Galicia<br><span style="font-weight:400;font-size:11px;color:var(--gray);">3 pilares · columna vertebral</span></div>
+      </div>
+      <div class="arch-content-col spine" style="padding:20px 0 20px 28px;">
+        <div class="spine-pills">
+          <div class="spine-pill">Nos mueve el cliente</div>
+          <div class="spine-pill">Construimos confianza</div>
+          <div class="spine-pill">Lideramos el cambio</div>
+        </div>
+        <div style="font-size:12px;color:var(--gray);margin-top:10px;font-style:italic;">
+          "Actuamos rápido · Creamos simple · Asumimos riesgos inteligentes · Hablamos con transparencia · Somos cercanos · Potenciamos la diversidad · Creamos tendencia · Multiplicamos propósito · Innovamos con impacto"
+        </div>
+      </div>
+    </div>
+
+    <!-- CAPA 2: 9 HABILIDADES -->
+    <div class="arch-layer">
+      <div class="arch-label-col">
+        <div class="arch-label" style="color:var(--o);">9 Habilidades<br><span style="font-weight:400;font-size:11px;color:var(--gray);">soft skills · cross toda la org</span></div>
+      </div>
+      <div class="arch-content-col mid" style="padding:20px 0 20px 28px;">
+        <div class="hab-grid">
+          <div class="hab-card"><div class="hab-num">01 · NMC</div><div class="hab-name">Pensamiento analítico</div><div class="hab-pilar">Actuamos rápido</div></div>
+          <div class="hab-card"><div class="hab-num">02 · NMC</div><div class="hab-name">Client centricity</div><div class="hab-pilar">Creamos simple</div></div>
+          <div class="hab-card"><div class="hab-num">03 · NMC</div><div class="hab-name">Visión de dueño</div><div class="hab-pilar">Asumimos riesgos inteligentes</div></div>
+          <div class="hab-card"><div class="hab-num">04 · CC</div><div class="hab-name">Liderazgo de influencia</div><div class="hab-pilar">Somos cercanos y empáticos</div></div>
+          <div class="hab-card"><div class="hab-num">05 · CC</div><div class="hab-name">Comunicación</div><div class="hab-pilar">Hablamos con transparencia</div></div>
+          <div class="hab-card"><div class="hab-num">06 · CC</div><div class="hab-name">Colaboración</div><div class="hab-pilar">Potenciamos la diversidad</div></div>
+          <div class="hab-card"><div class="hab-num">07 · LC</div><div class="hab-name">Liderazgo del cambio</div><div class="hab-pilar">Creamos tendencia</div></div>
+          <div class="hab-card"><div class="hab-num">08 · LC</div><div class="hab-name">Visión estratégica</div><div class="hab-pilar">Multiplicamos propósito</div></div>
+          <div class="hab-card"><div class="hab-num">09 · LC</div><div class="hab-name">Innovación</div><div class="hab-pilar">Innovamos con impacto</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAPA 3: FAMILIAS -->
+    <div class="arch-layer">
+      <div class="arch-label-col">
+        <div class="arch-label" style="color:#10b981;">5 Familias<br><span style="font-weight:400;font-size:11px;color:var(--gray);">habilidades técnicas · el QUÉ</span></div>
+      </div>
+      <div class="arch-content-col bottom" style="padding:20px 0 20px 28px;">
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;">
+          <div style="background:#fff;border-radius:10px;padding:14px;border:1.5px solid #d1fae5;">
+            <div style="font-size:11px;font-weight:700;color:#10b981;margin-bottom:6px;">💻 Data & Tech</div>
+            <div style="font-size:11px;color:var(--gray);line-height:1.6;">SQL / Python<br>Machine Learning<br>Arquitectura cloud<br>Analytics & BI<br>APIs & microservicios</div>
+          </div>
+          <div style="background:#fff;border-radius:10px;padding:14px;border:1.5px solid #d1fae5;">
+            <div style="font-size:11px;font-weight:700;color:#10b981;margin-bottom:6px;">🏭 Operaciones</div>
+            <div style="font-size:11px;color:var(--gray);line-height:1.6;">Gestión de procesos<br>Control de calidad<br>Normativa regulatoria<br>Sistemas core bancario<br>Back office financiero</div>
+          </div>
+          <div style="background:#fff;border-radius:10px;padding:14px;border:1.5px solid #d1fae5;">
+            <div style="font-size:11px;font-weight:700;color:#10b981;margin-bottom:6px;">💼 Comercial</div>
+            <div style="font-size:11px;color:var(--gray);line-height:1.6;">Gestión de cartera<br>Productos bancarios<br>Negociación y cierre<br>CRM & herramientas<br>Análisis de segmentos</div>
+          </div>
+          <div style="background:#fff;border-radius:10px;padding:14px;border:1.5px solid #d1fae5;">
+            <div style="font-size:11px;font-weight:700;color:#10b981;margin-bottom:6px;">📊 Tesorería & Finanzas</div>
+            <div style="font-size:11px;color:var(--gray);line-height:1.6;">Mercado de capitales<br>Gestión de liquidez<br>Modelos financieros<br>Regulación BCRA<br>Derivados y FX</div>
+          </div>
+          <div style="background:#fff;border-radius:10px;padding:14px;border:1.5px solid #d1fae5;">
+            <div style="font-size:11px;font-weight:700;color:#10b981;margin-bottom:6px;">🏢 Staff</div>
+            <div style="font-size:11px;color:var(--gray);line-height:1.6;">Gestión de proyectos<br>Metodologías ágiles<br>Herramientas de gestión<br>Reporting ejecutivo<br>Change management</div>
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--gray);margin-top:10px;font-style:italic;">Cada familia tiene 5 habilidades técnicas CORE + deseables, definidas por el Líder de Práctica con mirada de negocio.</div>
+      </div>
+    </div>
+
+    <!-- CAPA 4: NIVELES -->
+    <div class="arch-layer">
+      <div class="arch-label-col">
+        <div class="arch-label" style="color:var(--gray);">5 Niveles<br><span style="font-weight:400;font-size:11px;color:var(--gray);">seniority · descriptor por nivel</span></div>
+      </div>
+      <div class="arch-content-col" style="padding:20px 0 20px 28px;">
+        <div class="niv-row">
+          <div class="niv-item"><div class="niv-name">Sólido</div><div class="niv-desc">Ejecuta con guía. Tareas definidas.</div></div>
+          <div class="niv-item"><div class="niv-name">Avanzado</div><div class="niv-desc">Autonomía. Decide en complejidad media.</div></div>
+          <div class="niv-item"><div class="niv-name">Experto</div><div class="niv-desc">Referente. Enseña y diseña estrategias.</div></div>
+          <div class="niv-item"><div class="niv-name">Lidera</div><div class="niv-desc">Lidera decisiones. Identifica talento.</div></div>
+          <div class="niv-item"><div class="niv-name" style="color:var(--p);">Liderazgo Estratégico</div><div class="niv-desc">Referente externo. Alto impacto en negocio.</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="arch-unifier">
+    <div class="au-icon">🔗</div>
+    <div>
+      <div class="au-title">Todo unificado en un solo lenguaje</div>
+      <div class="au-desc">El ADN define el <strong>para qué</strong>. Las 9 habilidades definen el <strong>cómo</strong>. Las familias definen el <strong>qué</strong>. Los niveles definen el <strong>cuánto</strong>. Juntos forman la definición de talento que alimenta performance, selección y desarrollo.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ S3 JOB PROFILE BUILDER ═══════════════ -->
+<section id="s3" style="background:#fff;">
+  <div class="ey">Entregable 02 · Herramienta</div>
+  <div class="sec-title">Job Profile Builder</div>
+  <div class="sec-sub">Seleccioná familia de puesto y nivel. El sistema genera el perfil de talento esperado — habilidades del ADN requeridas, experiencia y señales de alerta. Todo construido sobre la misma arquitectura.</div>
+  <div style="display:grid;grid-template-columns:280px 1fr;gap:32px;align-items:start;">
+
+    <div style="background:var(--lg);border-radius:16px;padding:24px;border:1.5px solid var(--border);">
+      <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--dark);margin-bottom:4px;">Configurar perfil</div>
+      <div style="font-size:12px;color:var(--gray);margin-bottom:20px;">Elegí familia y nivel para generar.</div>
+      <div style="margin-bottom:18px;">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);margin-bottom:8px;">Familia de puesto</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;" id="jpb-familia-pills">
+          <div class="jpb-pill active" onclick="jpbFilter('familia',this,'Data & Tech')">💻 Data & Tech</div>
+          <div class="jpb-pill" onclick="jpbFilter('familia',this,'Comercial')">💼 Comercial</div>
+          <div class="jpb-pill" onclick="jpbFilter('familia',this,'Operaciones')">🏭 Operaciones</div>
+          <div class="jpb-pill" onclick="jpbFilter('familia',this,'Tesorería')">📊 Tesorería</div>
+          <div class="jpb-pill" onclick="jpbFilter('familia',this,'Staff')">🏢 Staff</div>
+        </div>
+      </div>
+      <div style="margin-bottom:20px;">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);margin-bottom:8px;">Nivel de desarrollo</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;" id="jpb-nivel-pills">
+          <div class="jpb-pill active" onclick="jpbFilter('nivel',this,'Sólido')">Sólido</div>
+          <div class="jpb-pill" onclick="jpbFilter('nivel',this,'Avanzado')">Avanzado</div>
+          <div class="jpb-pill" onclick="jpbFilter('nivel',this,'Experto')">Experto</div>
+          <div class="jpb-pill" onclick="jpbFilter('nivel',this,'Lidera')">Lidera</div>
+          <div class="jpb-pill" onclick="jpbFilter('nivel',this,'Liderazgo Estratégico')">LE</div>
+        </div>
+      </div>
+      <button onclick="jpbGenerate()" style="width:100%;padding:13px;border-radius:11px;background:var(--o);color:#fff;border:none;cursor:pointer;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;transition:.2s;" onmouseover="this.style.background='#d96b10'" onmouseout="this.style.background='var(--o)'">Generar perfil →</button>
+    </div>
+
+    <div style="background:var(--lg);border-radius:16px;padding:32px;border:1.5px solid var(--border);min-height:440px;" id="jpb-output">
+      <div id="jpb-empty" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:380px;color:var(--gray);text-align:center;">
+        <div style="font-size:44px;margin-bottom:14px;opacity:.25;">⚙</div>
+        <div style="font-size:15px;">Seleccioná familia y nivel,<br>luego hacé clic en Generar perfil.</div>
+      </div>
+      <div id="jpb-result" style="display:none;">
+        <div id="jpb-role" style="font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--dark);margin-bottom:6px;"></div>
+        <div id="jpb-meta" style="margin-bottom:24px;"></div>
+        <div style="margin-bottom:20px;">
+          <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--o);margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid var(--o);display:inline-block;">Habilidades ADN esperadas</div>
+          <div id="jpb-dims" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;"></div>
+        </div>
+        <div style="margin-bottom:20px;">
+          <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--o);margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid var(--o);display:inline-block;">Requerimientos de experiencia</div>
+          <ul id="jpb-exp" style="list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:12px;"></ul>
+        </div>
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--o);margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid var(--o);display:inline-block;">No-go's</div>
+          <div id="jpb-nogos" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ S4 PERFORMANCE ═══════════════ -->
+<section id="s4">
+  <div class="ey">Entregable 02 · Performance</div>
+  <div class="sec-title">Modelo de Performance</div>
+  <div class="sec-sub">La definición de talento traducida al momento de calibración. 4 perfiles claros, criterios observables y herramientas para que todos los líderes lean lo mismo.</div>
+
+  <div class="perf-grid">
+    <div class="matrix-wrap">
+      <div class="matrix-title">4 destinos de calibración</div>
+      <div class="matrix-sub">Cada persona tiene un destino claro — para que las conversaciones sean honestas y las decisiones, coherentes.</div>
+
+      <!-- Donut visual -->
+      <div style="display:flex;justify-content:center;margin:20px 0 24px;">
+        <svg viewBox="0 0 220 220" width="200" height="200" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background circle -->
+          <circle cx="110" cy="110" r="90" fill="#f3f4f6"/>
+          <!-- IMPULSOR top-left orange -->
+          <path d="M110,110 L110,22 A88,88 0 0,0 22,110 Z" fill="#F47920"/>
+          <!-- EXCELENTE top-right dark red -->
+          <path d="M110,110 L198,110 A88,88 0 0,0 110,22 Z" fill="#7B1C1C"/>
+          <!-- NUEVO bottom-left blue -->
+          <path d="M110,110 L22,110 A88,88 0 0,0 110,198 Z" fill="#3B5998"/>
+          <!-- BAJO RENDIMIENTO bottom-right red-orange -->
+          <path d="M110,110 L110,198 A88,88 0 0,0 198,110 Z" fill="#C0392B"/>
+          <!-- Inner white circle (donut hole) -->
+          <circle cx="110" cy="110" r="52" fill="white"/>
+          <!-- Center text -->
+          <text x="110" y="105" text-anchor="middle" font-family="Syne,sans-serif" font-size="11" font-weight="700" fill="#6b7280">CALIBRACIÓN</text>
+          <text x="110" y="120" text-anchor="middle" font-family="Syne,sans-serif" font-size="11" font-weight="700" fill="#6b7280">DE TALENTO</text>
+          <!-- Labels -->
+          <text x="62" y="72" text-anchor="middle" font-family="Syne,sans-serif" font-size="8.5" font-weight="800" fill="white" transform="rotate(-45,62,72)">IMPULSOR</text>
+          <text x="158" y="72" text-anchor="middle" font-family="Syne,sans-serif" font-size="8.5" font-weight="800" fill="white" transform="rotate(45,158,72)">EXCELENTE</text>
+          <text x="62" y="158" text-anchor="middle" font-family="Syne,sans-serif" font-size="8" font-weight="800" fill="white" transform="rotate(45,62,158)">NUEVO</text>
+          <text x="158" y="158" text-anchor="middle" font-family="Syne,sans-serif" font-size="7.5" font-weight="800" fill="white" transform="rotate(-45,158,158)">BAJO REND.</text>
+        </svg>
+      </div>
+
+      <!-- 4 cards con definición y acción -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div style="border-radius:11px;padding:16px;background:rgba(244,121,32,.08);border:2px solid #F47920;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+            <div style="width:14px;height:14px;border-radius:50%;background:#F47920;flex-shrink:0;"></div>
+            <div style="font-family:Syne,sans-serif;font-size:14px;font-weight:800;color:#F47920;">Impulsor</div>
+            <div style="font-size:10px;color:var(--gray);font-style:italic;">Camino a la promoción</div>
+          </div>
+          <div style="font-size:12px;color:var(--gray);line-height:1.55;margin-bottom:8px;">Supera consistentemente metas con alto impacto. Modelo de los 9 principios del ADN. Expresa y persigue objetivos de carrera claros.</div>
+          <div style="font-size:11px;font-weight:600;color:#F47920;">→ Preparar para promoción en los próximos 2 años</div>
+        </div>
+        <div style="border-radius:11px;padding:16px;background:rgba(123,28,28,.07);border:2px solid #7B1C1C;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+            <div style="width:14px;height:14px;border-radius:50%;background:#7B1C1C;flex-shrink:0;"></div>
+            <div style="font-family:Syne,sans-serif;font-size:14px;font-weight:800;color:#7B1C1C;">Excelente</div>
+            <div style="font-size:10px;color:var(--gray);font-style:italic;">Desarrollar y retener</div>
+          </div>
+          <div style="font-size:12px;color:var(--gray);line-height:1.55;margin-bottom:8px;">Logra metas consistentemente. Fuerte en habilidades funcionales y en el CÓMO. Embajador/a de la cultura. Capacidad de seguir creciendo.</div>
+          <div style="font-size:11px;font-weight:600;color:#7B1C1C;">→ Dar desafíos, movimientos laterales y desarrollo dentro del nivel</div>
+        </div>
+        <div style="border-radius:11px;padding:16px;background:rgba(59,89,152,.07);border:2px solid #3B5998;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+            <div style="width:14px;height:14px;border-radius:50%;background:#3B5998;flex-shrink:0;"></div>
+            <div style="font-family:Syne,sans-serif;font-size:14px;font-weight:800;color:#3B5998;">Nuevo/a</div>
+            <div style="font-size:10px;color:var(--gray);font-style:italic;">Incorporación exitosa</div>
+          </div>
+          <div style="font-size:12px;color:var(--gray);line-height:1.55;margin-bottom:8px;">Ingresó hace menos de 6 meses. No hay datos suficientes para evaluar performance completa. Foco en onboarding y primeros resultados.</div>
+          <div style="font-size:11px;font-weight:600;color:#3B5998;">→ Acompañar la inserción. Reevaluar al cumplir los 6 meses</div>
+        </div>
+        <div style="border-radius:11px;padding:16px;background:rgba(192,57,43,.07);border:2px solid #C0392B;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+            <div style="width:14px;height:14px;border-radius:50%;background:#C0392B;flex-shrink:0;"></div>
+            <div style="font-family:Syne,sans-serif;font-size:14px;font-weight:800;color:#C0392B;">Bajo rendimiento</div>
+            <div style="font-size:10px;color:var(--gray);font-style:italic;">Recuperar o decidir</div>
+          </div>
+          <div style="font-size:12px;color:var(--gray);line-height:1.55;margin-bottom:8px;">No logra metas consistentemente. Impacto limitado. Débil en liderazgo o en el CÓMO. No busca feedback ni desarrolla habilidades.</div>
+          <div style="font-size:11px;font-weight:600;color:#C0392B;">→ Plan de recuperación en 6 meses o decisión clara de salida</div>
+        </div>
+      </div>
+      <div style="margin-top:14px;font-size:11px;color:var(--gray);font-style:italic;">
+        El CÓMO se evalúa con las 9 habilidades del ADN Galicia — observables concretos construidos en el Objetivo 1.
+      </div>
+    </div>
+
+    <div class="perf-right">
+      <div class="pr-title">Herramientas del modelo</div>
+      <div class="tool-cards">
+        <div class="tc hi">
+          <div class="tc-top"><div class="tc-name">Guía de conversación de talento</div><div class="tc-tag">Clave</div></div>
+          <div class="tc-desc">Preguntas estructuradas por habilidad del ADN para que la conversación de performance vaya más allá del qué y llegue al cómo.</div>
+        </div>
+        <div class="tc">
+          <div class="tc-top"><div class="tc-name">Criterios de calibración</div><div class="tc-tag">Equipo</div></div>
+          <div class="tc-desc">Marco común para que distintos líderes lean a la misma persona con el mismo criterio. Reduce la subjetividad sin eliminar el juicio.</div>
+        </div>
+        <div class="tc">
+          <div class="tc-top"><div class="tc-name">Personas Críticas · Scorecard</div><div class="tc-tag">Decisión</div></div>
+          <div class="tc-desc">Herramienta para identificar quiénes son imprescindibles para el negocio y qué hacer para retenerlos y desarrollarlos.</div>
+        </div>
+        <div class="tc">
+          <div class="tc-top"><div class="tc-name">Agentes de AI para managers</div><div class="tc-tag">Nuevo</div></div>
+          <div class="tc-desc">Asistentes que acompañan a líderes en el momento de escribir la evaluación del CÓMO, con ejemplos y guías en tiempo real.</div>
+        </div>
+      </div>
+      <div class="adn-link">
+        <div class="adn-link-title">🔗 Columna vertebral: el ADN</div>
+        <div class="adn-link-desc">Cada box de calibración se evalúa con los observables de las 9 habilidades. No hay performance sin la definición de talento debajo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════ S5 TALENT ACQUISITION ═══════════════ -->
+<section id="s5" style="background:var(--cream);">
+  <div class="ey">Entregable 04 · Talent Acquisition</div>
+  <div class="sec-title">Guía de entrevistas por habilidad</div>
+  <div class="sec-sub">El mismo marco de talento aplicado a selección. Preguntas estructuradas y señales por cada habilidad del ADN — para procesos internos y externos.</div>
+
+  <div class="ta-grid">
+    <div class="ta-sidebar">
+      <div class="ta-sidebar-title">Habilidades del ADN</div>
+      <div class="ta-sidebar-sub">Seleccioná una para ver la guía de entrevista.</div>
+      <div class="skill-btns" id="skill-btns">
+        <button class="skill-btn active" onclick="showTA(0,this)"><div class="sb-num">01 · NMC</div><div class="sb-name">Pensamiento analítico</div><div class="sb-pilar">Actuamos rápido</div></button>
+        <button class="skill-btn" onclick="showTA(1,this)"><div class="sb-num">02 · NMC</div><div class="sb-name">Client centricity</div><div class="sb-pilar">Creamos simple</div></button>
+        <button class="skill-btn" onclick="showTA(2,this)"><div class="sb-num">03 · NMC</div><div class="sb-name">Visión de dueño</div><div class="sb-pilar">Asumimos riesgos inteligentes</div></button>
+        <button class="skill-btn" onclick="showTA(3,this)"><div class="sb-num">04 · CC</div><div class="sb-name">Liderazgo de influencia</div><div class="sb-pilar">Somos cercanos y empáticos</div></button>
+        <button class="skill-btn" onclick="showTA(4,this)"><div class="sb-num">05 · CC</div><div class="sb-name">Comunicación</div><div class="sb-pilar">Hablamos con transparencia</div></button>
+        <button class="skill-btn" onclick="showTA(5,this)"><div class="sb-num">06 · CC</div><div class="sb-name">Colaboración</div><div class="sb-pilar">Potenciamos la diversidad</div></button>
+        <button class="skill-btn" onclick="showTA(6,this)"><div class="sb-num">07 · LC</div><div class="sb-name">Liderazgo del cambio</div><div class="sb-pilar">Creamos tendencia</div></button>
+        <button class="skill-btn" onclick="showTA(7,this)"><div class="sb-num">08 · LC</div><div class="sb-name">Visión estratégica</div><div class="sb-pilar">Multiplicamos propósito</div></button>
+        <button class="skill-btn" onclick="showTA(8,this)"><div class="sb-num">09 · LC</div><div class="sb-name">Innovación</div><div class="sb-pilar">Innovamos con impacto</div></button>
+      </div>
+    </div>
+    <div class="ta-panel-area" id="ta-panels"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ S6 ROADMAP ═══════════════ -->
+<section id="s6" style="background:var(--p);">
+  <div class="rm-ey">El camino</div>
+  <div class="rm-title">8 semanas.<br>3 objetivos. Todo conectado.</div>
+  <div class="rm-sub">Primero la arquitectura base, luego performance y selección en paralelo. Cada entregable construye sobre el anterior.</div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-week">Sem 1–3</div><div class="tl-body"><div class="tl-card"><div class="tl-phase">Objetivo 1 · Diagnóstico y diseño</div><div class="tl-name">Arquitectura de Talento Galicia</div><div class="tl-pills"><span class="tl-pill">Benchmark de mercado</span><span class="tl-pill">Diagnóstico de insumos</span><span class="tl-pill">2 opciones de arquitectura</span><span class="tl-pill">Marco final de Talento</span></div></div></div></div>
+    <div class="tl-item"><div class="tl-week">Sem 4</div><div class="tl-body"><div class="tl-card"><div class="tl-phase">Objetivo 1 · Cierre + arranque en paralelo</div><div class="tl-name">Observables, Job Profile Builder y criterios</div><div class="tl-pills"><span class="tl-pill">Señales observables por habilidad y nivel</span><span class="tl-pill">Descarriladores</span><span class="tl-pill">Job Profile Builder</span><span class="tl-pill">Narrativa para líderes</span></div></div></div></div>
+    <div class="tl-item"><div class="tl-week">Sem 5–6</div><div class="tl-body"><div class="tl-card"><div class="tl-phase">Objetivos 2 y 3 · En paralelo</div><div class="tl-name">Diseño de Performance y Talent Acquisition</div><div class="tl-pills"><span class="tl-pill">Lógica QUÉ / CÓMO</span><span class="tl-pill">Criterios de calibración · 4 boxes</span><span class="tl-pill">Framework de entrevistas</span><span class="tl-pill">Señales y red flags</span></div></div></div></div>
+    <div class="tl-item"><div class="tl-week">Sem 7–8</div><div class="tl-body"><div class="tl-card"><div class="tl-phase">Objetivos 2 y 3 · Herramientas y cierre</div><div class="tl-name">Playbooks, scorecards y guías para líderes</div><div class="tl-pills"><span class="tl-pill">Playbook de performance</span><span class="tl-pill">Guías de entrevista por habilidad</span><span class="tl-pill">Scorecards de movilidad</span><span class="tl-pill">Agentes de AI</span><span class="tl-pill">Roadmap de despliegue</span></div></div></div></div>
+  </div>
+  <div class="del-strip">
+    <div class="del-title">Entregables al cierre del proyecto</div>
+    <div class="del-grid">
+      <div class="del-item"><div class="del-dot"></div><div class="del-text">Marco de Talento Galicia · lenguaje común</div></div>
+      <div class="del-item"><div class="del-dot"></div><div class="del-text">Señales observables + descarriladores por habilidad</div></div>
+      <div class="del-item"><div class="del-dot"></div><div class="del-text">Job Profile Builder por familia y nivel</div></div>
+      <div class="del-item"><div class="del-dot"></div><div class="del-text">Grilla de calibración · 4 boxes</div></div>
+      <div class="del-item"><div class="del-dot"></div><div class="del-text">Playbook de performance y guía de conversación</div></div>
+      <div class="del-item"><div class="del-dot"></div><div class="del-text">Guías de entrevista por habilidad del ADN</div></div>
+      <div class="del-item"><div class="del-dot"></div><div class="del-text">Scorecards de movilidad interna</div></div>
+      <div class="del-item"><div class="del-dot"></div><div class="del-text">Agentes de AI para managers en performance</div></div>
+      <div class="del-item"><div class="del-dot"></div><div class="del-text">Roadmap de instalación e implementación</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ S7 CIERRE ═══════════════ -->
+<section id="s7" style="background:var(--cream);align-items:center;text-align:center;">
+  <div class="ci-logo">possybl</div>
+  <div class="ci-line"></div>
+  <div class="ci-badge">Galicia</div>
+  <div class="ci-title">Esto es lo que vamos a<br>construir <span>juntos.</span></div>
+  <div class="ci-sub">Una definición compartida de talento que no se queda en una presentación — que vive en los procesos, en las conversaciones y en las decisiones de personas de Galicia.</div>
+  <div class="ci-links">
+    <a href="mailto:belen.garcia@makeitpossybl.com">belen.garcia@makeitpossybl.com</a>
+    <a href="https://www.makeitpossybl.com">www.makeitpossybl.com</a>
+  </div>
+</section>
+
+<!-- NAV -->
+<div class="nav-arrows">
+  <button class="nav-btn" id="btn-prev" onclick="goRel(-1)" disabled>←</button>
+  <button class="nav-btn" id="btn-next" onclick="goRel(1)">→</button>
+</div>
+<div class="sec-ind" id="sec-ind">Portada · 1 de 7</div>
+
+<script>
+// ── TA DATA ──
+const taData = [
+  {
+    num:"01 · NMC", name:"Pensamiento analítico", pilar:"Actuamos rápido",
+    def:"Analiza datos y contextos con pensamiento crítico para generar decisiones y soluciones basadas en tecnología.",
+    qs:[
+      {q:"Contame una situación donde tuviste que tomar una decisión importante con datos incompletos o contradictorios. ¿Cómo lo encaraste?", p:"¿Qué datos buscaste primero? ¿Qué descartaste y por qué?"},
+      {q:"¿Podés darme un ejemplo de una solución que diseñaste o propusiste basada en análisis de datos? ¿Qué impacto tuvo?", p:"¿Cuál fue el hallazgo que más te sorprendió? ¿Cómo lo comunicaste?"},
+      {q:"¿Cómo incorporás tecnología en tu forma de analizar y decidir?", p:"¿Hay alguna herramienta o método que hayas adoptado recientemente?"},
+    ],
+    green:[
+      {t:"Señal positiva","d":"Estructura el análisis antes de concluir. Distingue correlación de causalidad."},
+      {t:"Señal positiva","d":"Nombra herramientas o métodos concretos. No habla en abstracto."},
+      {t:"Señal positiva","d":"El impacto de sus análisis es medible y narrable."},
+    ],
+    red:[
+      {t:"Red flag","d":"Toma decisiones por intuición sin evidencia. No usa datos."},
+      {t:"Red flag","d":"Confunde análisis con actividad — mucho proceso, pocas conclusiones."},
+    ]
+  },
+  {
+    num:"02 · NMC", name:"Client centricity", pilar:"Creamos simple",
+    def:"Diseña soluciones simples y centradas en el cliente, alineadas a sus necesidades y expectativas.",
+    qs:[
+      {q:"Contame una vez que identificaste una necesidad del cliente que no estaba siendo atendida. ¿Qué hiciste?", p:"¿Cómo llegaste a esa conclusión? ¿Habló con el cliente directamente?"},
+      {q:"¿Podés darme un ejemplo de una solución que simplificaste deliberadamente? ¿Qué tuviste que resignar?", p:"¿Qué te costó más dejar de lado?"},
+      {q:"¿Cómo priorizás entre lo que el cliente pide y lo que crees que realmente necesita?", p:"¿Hay algún caso donde tomaste una decisión impopular con foco en el cliente?"},
+    ],
+    green:[
+      {t:"Señal positiva","d":"Habla del cliente en términos concretos, no abstractos."},
+      {t:"Señal positiva","d":"Tiene ejemplos de haber simplificado algo que podría haber sido más complejo."},
+    ],
+    red:[
+      {t:"Red flag","d":"El cliente aparece como un dato, no como el centro de sus decisiones."},
+      {t:"Red flag","d":"Complejiza en lugar de simplificar. Defiende procesos por encima de la experiencia."},
+    ]
+  },
+  {
+    num:"03 · NMC", name:"Visión de dueño", pilar:"Asumimos riesgos inteligentes",
+    def:"Actúa con autonomía y responsabilidad, asumiendo riesgos inteligentes y comprometiéndose con los resultados y el valor generado.",
+    qs:[
+      {q:"Contame una situación donde tomaste una decisión difícil sin tener todo el contexto. ¿Cómo lo evaluaste?", p:"¿Qué riesgo asumiste? ¿Qué resultado tuvo?"},
+      {q:"¿Hubo alguna vez que algo salió mal bajo tu responsabilidad? ¿Cómo lo manejaste?", p:"¿Qué aprendiste? ¿Cómo actuarías diferente?"},
+      {q:"¿Podés darme un ejemplo de una iniciativa que impulsaste de principio a fin, asumiendo el resultado?", p:"¿Qué dependía de vos y qué de otros? ¿Cómo te aseguraste de que saliera bien?"},
+    ],
+    green:[
+      {t:"Señal positiva","d":"Habla en primera persona. No diluye responsabilidad."},
+      {t:"Señal positiva","d":"Distingue riesgo inteligente de impulsividad. Tiene criterio para decidir."},
+    ],
+    red:[
+      {t:"Red flag","d":"Todo lo que salió mal fue por el contexto o por otros. Sin accountability."},
+      {t:"Red flag","d":"Evita tomar posición. Espera que otros decidan o validen."},
+    ]
+  },
+  {
+    num:"04 · CC", name:"Liderazgo de influencia", pilar:"Somos cercanos y empáticos",
+    def:"Construye confianza y relaciones efectivas. Transmite su visión e incide en la toma de decisiones a través de su capacidad de influencia y negociación.",
+    qs:[
+      {q:"Contame una situación donde tuviste que convencer a alguien con más jerarquía o con una posición muy diferente a la tuya. ¿Cómo lo encaraste?", p:"¿Qué argumentos usaste? ¿Qué tuviste que ajustar?"},
+      {q:"¿Podés darme un ejemplo de cómo generaste confianza con alguien que inicialmente no te la daba?", p:"¿Qué hiciste específicamente? ¿Cuánto tiempo llevó?"},
+      {q:"¿Cómo influyís cuando no tenés autoridad formal sobre las personas?", p:"¿Hay un ejemplo concreto donde esto fue clave para un resultado?"},
+    ],
+    green:[
+      {t:"Señal positiva","d":"Tiene estrategia para influir — no solo persiste hasta que el otro cede."},
+      {t:"Señal positiva","d":"Construye relaciones con intención, no solo por simpatía."},
+    ],
+    red:[
+      {t:"Red flag","d":"Solo influye hacia arriba. No sabe operar sin autoridad formal."},
+      {t:"Red flag","d":"Confunde cercanía con falta de criterio. No sabe poner límites."},
+    ]
+  },
+  {
+    num:"05 · CC", name:"Comunicación", pilar:"Hablamos con transparencia",
+    def:"Comunica con claridad y transparencia, adaptando el mensaje a la audiencia para generar acuerdos y toma de decisiones.",
+    qs:[
+      {q:"Contame una situación donde tuviste que comunicar algo difícil o impopular. ¿Cómo lo hiciste?", p:"¿Cómo preparaste el mensaje? ¿Cómo reaccionó la otra persona?"},
+      {q:"¿Podés darme un ejemplo de cómo adaptaste tu comunicación para una audiencia muy diferente a vos?", p:"¿Ejecutivos, equipo técnico, clientes? ¿Qué cambiaste?"},
+      {q:"¿Hubo alguna situación donde un malentendido tuvo consecuencias? ¿Qué pasó y qué aprendiste?", p:"¿Cómo lo resolviste?"},
+    ],
+    green:[
+      {t:"Señal positiva","d":"Adapta el mensaje con intención. Sabe qué quiere lograr con cada comunicación."},
+      {t:"Señal positiva","d":"No evita las conversaciones difíciles. Las prepara y las tiene."},
+    ],
+    red:[
+      {t:"Red flag","d":"Comunica igual para todos. No lee a la audiencia."},
+      {t:"Red flag","d":"Evita el conflicto con ambigüedad. No da feedback directo."},
+    ]
+  },
+  {
+    num:"06 · CC", name:"Colaboración", pilar:"Potenciamos la diversidad",
+    def:"Potencia el trabajo en equipo integrando miradas diversas y promoviendo el debate constructivo para generar valor.",
+    qs:[
+      {q:"Contame una situación donde trabajaste con personas muy distintas a vos y lograron algo que solos no hubieran podido. ¿Cuál fue tu rol?", p:"¿Qué tensiones aparecieron? ¿Cómo las manejaste?"},
+      {q:"¿Podés darme un ejemplo de una vez que compartiste información o recursos con otro equipo sin que te lo pidieran?", p:"¿Qué te motivó a hacerlo? ¿Qué impacto tuvo?"},
+      {q:"¿Hubo alguna situación donde el objetivo del área y el objetivo del sistema entraron en conflicto? ¿Cómo lo resolviste?", p:"¿Qué priorizaste y por qué?"},
+    ],
+    green:[
+      {t:"Señal positiva","d":"Da crédito a otros naturalmente. No se apropia del mérito colectivo."},
+      {t:"Señal positiva","d":"Prioriza el éxito del sistema sobre el área. Lo puede justificar."},
+    ],
+    red:[
+      {t:"Red flag","d":"Siempre habla en primera persona singular. El equipo aparece como recurso, no como co-creador."},
+      {t:"Red flag","d":"Retiene información por protección del área."},
+    ]
+  },
+  {
+    num:"07 · LC", name:"Liderazgo del cambio", pilar:"Creamos tendencia",
+    def:"Guía, inspira y motiva a otros para alcanzar objetivos en entornos cambiantes. Fomenta mentalidad ágil, mejora continua y aprendizaje constante.",
+    qs:[
+      {q:"Contame una situación donde tuviste que liderar a tu equipo a través de un cambio importante o incierto. ¿Cómo lo encaraste?", p:"¿Qué resistencias aparecieron? ¿Cómo las manejaste?"},
+      {q:"¿Podés darme un ejemplo de algo que cambiaste en tu forma de trabajar o liderar a partir de algo que aprendiste recientemente?", p:"¿Qué fue lo más difícil de cambiar?"},
+      {q:"¿Cómo generás una cultura de aprendizaje continuo en tu equipo?", p:"¿Hay alguna práctica concreta que instauraste?"},
+    ],
+    green:[
+      {t:"Señal positiva","d":"Habla de cambios específicos que lideró, no de predisposición abstracta al cambio."},
+      {t:"Señal positiva","d":"Tiene ejemplos de haber aprendido algo que cambió su práctica."},
+    ],
+    red:[
+      {t:"Red flag","d":"Defiende lo que siempre hizo. El cambio aparece como imposición externa."},
+      {t:"Red flag","d":"No puede nombrar algo concreto que cambió en el último año."},
+    ]
+  },
+  {
+    num:"08 · LC", name:"Visión estratégica", pilar:"Multiplicamos propósito",
+    def:"Conecta propósito, estrategia y modelo de negocio. Entiende el contexto para tomar decisiones alineadas con los focos del banco.",
+    qs:[
+      {q:"¿Cómo conectás el trabajo de tu área con la estrategia del banco? ¿Podés darme un ejemplo concreto?", p:"¿Qué iniciativas del área priorizaste por ese motivo?"},
+      {q:"Contame una situación donde anticipaste un riesgo u oportunidad antes de que fuera evidente para otros. ¿Qué hiciste con eso?", p:"¿En qué datos o señales te basaste?"},
+      {q:"¿Podés explicarme cómo el trabajo de tu área impacta en la vida del cliente final?", p:"¿Hay algún caso donde eso fue determinante para una decisión?"},
+    ],
+    green:[
+      {t:"Señal positiva","d":"Conecta su trabajo con el negocio de forma natural, sin que se lo pregunten."},
+      {t:"Señal positiva","d":"Piensa en el cliente final aunque su rol sea interno."},
+    ],
+    red:[
+      {t:"Red flag","d":"Visión de túnel. Solo habla de su área."},
+      {t:"Red flag","d":"Reactivo. No puede dar ejemplos de anticipación."},
+    ]
+  },
+  {
+    num:"09 · LC", name:"Innovación", pilar:"Innovamos con impacto",
+    def:"Lidera la transformación promoviendo innovación abierta, aprendizaje continuo y resiliencia ante los desafíos.",
+    qs:[
+      {q:"Contame una innovación concreta que impulsaste en tu trabajo. ¿Cuál fue el impacto?", p:"¿Qué tuviste que sortear para que prosperara? ¿Qué no funcionó?"},
+      {q:"¿Podés darme un ejemplo de una vez que fallaste en algo que estabas intentando hacer de forma nueva? ¿Qué aprendiste?", p:"¿Lo volviste a intentar? ¿De qué manera distinta?"},
+      {q:"¿Cómo te mantenés actualizado/a en tendencias relevantes para tu trabajo? ¿Lo trasladás a tu equipo?", p:"¿Hay algo que hayas incorporado en los últimos 6 meses?"},
+    ],
+    green:[
+      {t:"Señal positiva","d":"La innovación que nombra tiene impacto concreto y medible."},
+      {t:"Señal positiva","d":"Habla del error con naturalidad y aprendizaje real."},
+    ],
+    red:[
+      {t:"Red flag","d":"La innovación es vaga o teórica. No puede medir el impacto."},
+      {t:"Red flag","d":"El error aparece como algo a justificar, no a aprender."},
+    ]
+  },
+];
+
+function buildTAPanels(){
+  const area = document.getElementById('ta-panels');
+  area.innerHTML = taData.map((d,i)=>`
+    <div class="ta-panel ${i===0?'active':''}" id="tap-${i}">
+      <div class="tap-header">
+        <div class="tap-ey">${d.num} · ${d.pilar}</div>
+        <div class="tap-title">${d.name}</div>
+        <div class="tap-def">${d.def}</div>
+      </div>
+      <div class="tap-body">
+        <div>
+          <div class="tap-col-title">Preguntas de entrevista</div>
+          <div class="q-list">
+            ${d.qs.map(q=>`
+              <div class="q-item">
+                <div class="q-text">${q.q}</div>
+                <div class="q-probe">↳ Profundizar: ${q.p}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div>
+          <div class="tap-col-title">Señales</div>
+          <div class="signal-list">
+            ${d.green.map(s=>`<div class="sig"><div class="sig-icon">✅</div><div class="sig-text"><strong>${s.t}:</strong> ${s.d}</div></div>`).join('')}
+            ${d.red.map(s=>`<div class="sig"><div class="sig-icon">🚩</div><div class="sig-text"><strong>${s.t}:</strong> ${s.d}</div></div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function showTA(idx,el){
+  document.querySelectorAll('.ta-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.skill-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tap-'+idx).classList.add('active');
+  el.classList.add('active');
+}
+
+// ── NAVIGATION ──
+const sections=['s0','s1','s2','s3','s4','s5','s6','s7'];
+const labels=['Portada','Benchmark','Arquitectura','Job Profile Builder','Performance','Talent Acquisition','Roadmap','Cierre'];
+let current=0;
+
+function buildDots(){
+  const c=document.getElementById('nav-dots');
+  c.innerHTML='';
+  sections.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='nav-dot'+(i===0?' active':'');
+    d.onclick=()=>goTo(i);
+    c.appendChild(d);
+  });
+}
+
+function goTo(idx){
+  if(idx<0||idx>=sections.length)return;
+  current=idx;
+  document.getElementById(sections[idx]).scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('.nav-dot').forEach((d,i)=>d.classList.toggle('active',i===idx));
+  document.getElementById('nav-label').textContent=labels[idx];
+  document.getElementById('btn-prev').disabled=idx===0;
+  document.getElementById('btn-next').disabled=idx===sections.length-1;
+  document.getElementById('sec-ind').textContent=labels[idx]+' · '+(idx+1)+' de '+sections.length;
+}
+
+function goRel(d){goTo(current+d);}
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const idx=sections.indexOf(e.target.id);
+      if(idx>-1&&idx!==current)goTo(idx);
+    }
+  });
+},{threshold:.4});
+sections.forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el);});
+
+
+// ── JPB DATA & FUNCTIONS ──
+const jpbFilters = {familia:'Data & Tech', nivel:'Sólido'};
+
+function jpbFilter(type, el, val){
+  jpbFilters[type] = val;
+  const groupId = type==='familia' ? 'jpb-familia-pills' : 'jpb-nivel-pills';
+  document.getElementById(groupId).querySelectorAll('.jpb-pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+}
+
+const jpbProfiles = {
+  'Data & Tech|Sólido':{
+    role:'Analista · Data & Tech',
+    dims:[
+      {name:'Pensamiento analítico',level:'Nivel 1',obs:'Recopila y organiza datos con instrucciones claras. Produce análisis de calidad baja/media.'},
+      {name:'Client centricity',level:'Nivel 1',obs:'Comprende las necesidades básicas del usuario interno o externo.'},
+      {name:'Visión de dueño',level:'Nivel 1',obs:'Asume responsabilidad de sus tareas y cumple acuerdos en tiempo.'},
+      {name:'Innovación',level:'Nivel 1',obs:'Propone mejoras en procesos conocidos. Abierto a nuevas herramientas.'},
+    ],
+    exp:['Conocimientos técnicos básicos del área (SQL, Python o equivalente)','Trabajo en equipo en estructuras definidas','Orientación al detalle y calidad de los entregables'],
+    nogos:['Decide sin datos','No tiene curiosidad técnica','Necesita supervisión constante para tareas simples'],
+  },
+  'Data & Tech|Avanzado':{
+    role:'Sr. Analista / Especialista · Data & Tech',
+    dims:[
+      {name:'Pensamiento analítico',level:'Nivel 2',obs:'Evalúa hipótesis críticamente. Genera insights. Incorpora tecnología para crear soluciones.'},
+      {name:'Client centricity',level:'Nivel 2',obs:'Diseña soluciones con foco en la experiencia del usuario. Simplifica con criterio.'},
+      {name:'Visión de dueño',level:'Nivel 2',obs:'Responsable del ciclo completo de sus entregables. Decide con autonomía en complejidad media.'},
+      {name:'Colaboración',level:'Nivel 2',obs:'Integra miradas diversas. Construye puentes entre áreas y funciones.'},
+    ],
+    exp:['Solidez técnica demostrable en la especialidad (+3 años)','Experiencia en proyectos cross-funcionales','Capacidad de comunicar análisis a audiencias no técnicas'],
+    nogos:['No puede trabajar sin supervisión frecuente','Análisis sin conclusiones accionables','No comunica bien a audiencias distintas'],
+  },
+  'Data & Tech|Experto':{
+    role:'Tech Lead / Expert · Data & Tech',
+    dims:[
+      {name:'Pensamiento analítico',level:'Nivel 3',obs:'Genera modelos de información complejos. Referente técnico. Enseña a otros.'},
+      {name:'Liderazgo del cambio',level:'Nivel 3',obs:'Diseña e impulsa iniciativas de transformación tecnológica en la organización.'},
+      {name:'Visión estratégica',level:'Nivel 3',obs:'Comprende el ecosistema tecnológico del banco y cómo impacta en el negocio.'},
+      {name:'Innovación',level:'Nivel 3',obs:'Referente de innovación técnica. Diseña prácticas de aprendizaje continuo.'},
+    ],
+    exp:['Referente reconocido en la especialidad (+6 años)','Liderazgo de proyectos de alta complejidad','Experiencia diseñando soluciones de arquitectura o datos a escala'],
+    nogos:['No puede transferir conocimiento a otros','Soluciones técnicas desconectadas del negocio','No se actualiza en tendencias relevantes'],
+  },
+  'Data & Tech|Lidera':{
+    role:'Manager / Head · Data & Tech',
+    dims:[
+      {name:'Liderazgo de influencia',level:'Nivel 4',obs:'Crea impacto en espacios estratégicos. Transmite visión e incide en decisiones clave del banco.'},
+      {name:'Liderazgo del cambio',level:'Nivel 4',obs:'Guía equipos en entornos de alta incertidumbre. Lidera la adopción tecnológica.'},
+      {name:'Visión estratégica',level:'Nivel 4',obs:'Diseña estrategias tecnológicas alineadas con los focos del banco.'},
+      {name:'Visión de dueño',level:'Nivel 4',obs:'Responsable de resultados del área. Define marcos para que otros decidan con autonomía.'},
+    ],
+    exp:['Gestión de equipos técnicos (+5 años)','Track record de delivery a escala','Inglés operativo para contextos internacionales'],
+    nogos:['Solo técnico, sin visión de negocio','No sabe dar feedback ni desarrollar a su equipo','Toma todas las decisiones sin delegar'],
+  },
+  'Comercial|Sólido':{
+    role:'Ejecutivo Comercial · Banca',
+    dims:[
+      {name:'Client centricity',level:'Nivel 1',obs:'Escucha al cliente y resuelve sus necesidades con los productos disponibles.'},
+      {name:'Visión de dueño',level:'Nivel 1',obs:'Asume responsabilidad de su cartera. Cumple con los presupuestos asignados.'},
+      {name:'Comunicación',level:'Nivel 1',obs:'Transmite información con claridad. Genera vínculos de confianza con el cliente.'},
+      {name:'Colaboración',level:'Nivel 1',obs:'Trabaja bien en equipo. Comparte información y da lugar a las opiniones de otros.'},
+    ],
+    exp:['Experiencia en atención al cliente o venta de productos financieros','Conocimiento básico de productos bancarios','Orientación a resultados y gestión de cartera'],
+    nogos:['Prioriza el proceso sobre la experiencia del cliente','No rinde cuentas de sus números','Trabaja en silos'],
+  },
+  'Comercial|Avanzado':{
+    role:'Sr. Ejecutivo / Gerente de Relaciones · Banca',
+    dims:[
+      {name:'Client centricity',level:'Nivel 2',obs:'Diseña propuestas de valor adaptadas a segmentos específicos.'},
+      {name:'Visión de dueño',level:'Nivel 2',obs:'Gestiona cartera de mayor complejidad con autonomía. Asume riesgos con criterio.'},
+      {name:'Liderazgo de influencia',level:'Nivel 2',obs:'Influye en decisiones del cliente y negocia con criterio.'},
+      {name:'Pensamiento analítico',level:'Nivel 2',obs:'Usa datos de cartera para tomar decisiones comerciales y priorizar.'},
+    ],
+    exp:['Gestión de cartera corporativa o pyme (+3 años)','Conocimiento de productos de banca mayorista o minorista','Capacidad de negociación en contextos complejos'],
+    nogos:['Solo opera, no piensa estratégicamente','Sin visión del cliente más allá de la transacción','No puede trabajar con metas ambiguas'],
+  },
+  'Comercial|Experto':{
+    role:'Director Comercial / Gerente Sr. · Banca',
+    dims:[
+      {name:'Visión estratégica',level:'Nivel 3',obs:'Entiende el mercado y la competencia. Traduce eso en estrategia comercial.'},
+      {name:'Liderazgo de influencia',level:'Nivel 3',obs:'Crea impacto estratégico. Incide en decisiones de producto y de negocio.'},
+      {name:'Client centricity',level:'Nivel 3',obs:'Referente en diseño de propuestas de valor para segmentos clave.'},
+      {name:'Colaboración',level:'Nivel 3',obs:'Opera bien en matriz. Alinea con producto, riesgo y operaciones para ganar al cliente.'},
+    ],
+    exp:['Liderazgo comercial senior en banca (+7 años)','Track record verificable de crecimiento de cartera','Experiencia gestionando equipos comerciales de alta exigencia'],
+    nogos:['Resultados sin desarrollo de equipo','Trabaja en silos con otras áreas','No puede operar en ambigüedad'],
+  },
+  'Operaciones|Sólido':{
+    role:'Analista de Operaciones',
+    dims:[
+      {name:'Visión de dueño',level:'Nivel 1',obs:'Ejecuta tareas con responsabilidad dentro de procesos definidos.'},
+      {name:'Pensamiento analítico',level:'Nivel 1',obs:'Produce información de calidad para la toma de decisiones operativas.'},
+      {name:'Colaboración',level:'Nivel 1',obs:'Trabaja coordinadamente con otros equipos de la cadena operativa.'},
+      {name:'Client centricity',level:'Nivel 1',obs:'Entiende cómo su rol impacta en la experiencia del cliente.'},
+    ],
+    exp:['Conocimiento de procesos operativos o back office bancario','Atención al detalle y cumplimiento de normas','Capacidad de trabajo con altos volúmenes'],
+    nogos:['No sigue procedimientos sin supervisión','Bajo nivel de atención al detalle','Desconectado del impacto al cliente'],
+  },
+  'Tesorería|Avanzado':{
+    role:'Sr. Analista · Tesorería & Finanzas',
+    dims:[
+      {name:'Pensamiento analítico',level:'Nivel 2',obs:'Evalúa datos financieros con pensamiento crítico. Genera modelos de análisis de valor.'},
+      {name:'Visión de dueño',level:'Nivel 2',obs:'Responsable del ciclo completo de sus análisis. Toma decisiones con autonomía media.'},
+      {name:'Visión estratégica',level:'Nivel 2',obs:'Conecta su trabajo con los objetivos financieros del banco.'},
+      {name:'Comunicación',level:'Nivel 2',obs:'Comunica análisis complejos a audiencias no técnicas con claridad.'},
+    ],
+    exp:['Sólida formación en finanzas o economía (+3 años en el área)','Manejo avanzado de herramientas de análisis financiero','Inglés técnico operativo'],
+    nogos:['Análisis sin conclusiones accionables','No puede comunicar a audiencias no técnicas','Sin visión del impacto en el negocio'],
+  },
+  'Staff|Lidera':{
+    role:'Gerente / Head · Área de Staff',
+    dims:[
+      {name:'Liderazgo de influencia',level:'Nivel 4',obs:'Transmite su visión e incide en decisiones estratégicas sin autoridad directa sobre el negocio.'},
+      {name:'Colaboración',level:'Nivel 4',obs:'Diseña estructuras de colaboración que generan valor transversal al banco.'},
+      {name:'Comunicación',level:'Nivel 4',obs:'Define el estilo de comunicación del área. Referente de transparencia.'},
+      {name:'Visión estratégica',level:'Nivel 4',obs:'Conecta el trabajo del área con la estrategia del banco. Piensa en el cliente final.'},
+    ],
+    exp:['Liderazgo de áreas de soporte o enabling en organizaciones complejas (+8 años)','Experiencia gestionando procesos de cambio','Capacidad de trabajar en modelo matricial'],
+    nogos:['No genera valor transversal — trabaja como silo','Sin foco en el negocio y sus necesidades','No puede liderar sin autoridad formal'],
+  },
+};
+
+function jpbGenerate(){
+  const key = jpbFilters.familia + '|' + jpbFilters.nivel;
+  const data = jpbProfiles[key] || {
+    role: jpbFilters.nivel + ' · ' + jpbFilters.familia,
+    dims:[
+      {name:'Pensamiento analítico', level:'Según nivel', obs:'Nivel de análisis acorde al seniority y complejidad del rol.'},
+      {name:'Visión de dueño', level:'Según nivel', obs:'Autonomía y accountability proporcional al nivel.'},
+      {name:'Colaboración', level:'Según nivel', obs:'Capacidad de trabajar con otros proporcional al impacto del rol.'},
+      {name:'Client centricity', level:'Según nivel', obs:'Foco en el cliente interno o externo según el rol.'},
+    ],
+    exp:['Experiencia relevante en la función','Conocimientos técnicos acordes a la familia','Trabajo en estructuras complejas'],
+    nogos:['Sin accountability','Sin foco en cliente o negocio','No puede trabajar en equipo'],
+  };
+
+  document.getElementById('jpb-empty').style.display = 'none';
+  const result = document.getElementById('jpb-result');
+  result.style.display = 'block';
+  result.style.animation = 'none';
+  result.offsetHeight; // reflow
+  result.style.animation = 'fadeUp .35s ease both';
+
+  document.getElementById('jpb-role').textContent = data.role;
+  document.getElementById('jpb-meta').innerHTML =
+    '<span style="display:inline-block;background:rgba(107,45,139,.08);color:var(--p);padding:4px 12px;border-radius:50px;font-size:12px;font-weight:600;margin-right:6px;">' + jpbFilters.familia + '</span>' +
+    '<span style="display:inline-block;background:rgba(107,45,139,.08);color:var(--p);padding:4px 12px;border-radius:50px;font-size:12px;font-weight:600;margin-right:6px;">' + jpbFilters.nivel + '</span>' +
+    '<span style="display:inline-block;background:rgba(107,45,139,.08);color:var(--p);padding:4px 12px;border-radius:50px;font-size:12px;font-weight:600;">Talento Galicia · 2026</span>';
+
+  document.getElementById('jpb-dims').innerHTML = data.dims.map(d =>
+    '<div class="jpb-dim-card"><div class="jpb-dim-name">' + d.name + '</div><div class="jpb-dim-level">' + d.level + '</div><div class="jpb-dim-obs">' + d.obs + '</div></div>'
+  ).join('');
+
+  document.getElementById('jpb-exp').innerHTML = data.exp.map(e =>
+    '<li class="jpb-exp-item">' + e + '</li>'
+  ).join('');
+
+  document.getElementById('jpb-nogos').innerHTML = data.nogos.map(n =>
+    '<div class="jpb-nogo">🚫 ' + n + '</div>'
+  ).join('');
+}
+
+buildDots();
+buildTAPanels();
+</script>
+</body>
+</html>
